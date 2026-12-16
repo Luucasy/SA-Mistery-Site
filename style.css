@@ -1644,3 +1644,128 @@ body {
 .link-whatsapp:hover {
     transform: scale(1.15);
 }
+
+/* ==========================================
+   RESPONSIVIDADE - CELULAR
+========================================== */
+
+    /* ESPAÇAMENTO DAS SEÇÕES */
+
+    .sobre,
+    .membros,
+    .membros-pagina,
+    .eventos-inicio,
+    .pagina-eventos {
+        padding: 50px 20px;
+    }
+
+    /* TÍTULOS */
+
+    .sobre h2,
+    .membros h2,
+    .membros-pagina h2,
+    .eventos-inicio h2,
+    .pagina-eventos h2 {
+        font-size: 25px;
+    }
+
+
+@media (max-width: 768px) {
+
+    /* CABEÇALHO */
+
+    .cabecalho {
+        height: auto;
+        min-height: 85px;
+        padding: 20px 15px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .identidade {
+        justify-content: center;
+    }
+
+    .identidade img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .identidade h2 {
+        font-size: 18px;
+    }
+
+    /* MENU */
+
+    .menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px 20px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    /* WHATSAPP */
+
+    .link-whatsapp {
+        margin-left: 0;
+    }
+
+    /* BANNER PRINCIPAL */
+
+    .banner {
+        min-height: 500px;
+        padding: 40px 22px;
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .banner-conteudo {
+        max-width: 100%;
+    }
+
+    .banner h1 {
+        font-size: 36px;
+        margin: 15px 0;
+    }
+
+    .banner p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .subtitulo {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .botao {
+        padding: 13px 20px;
+        font-size: 13px;
+    }
+        /* ESPAÇAMENTO DAS SEÇÕES */
+
+    .sobre,
+    .membros,
+    .membros-pagina,
+    .eventos-inicio,
+    .pagina-eventos {
+        padding: 50px 20px;
+    }
+
+    /* TÍTULOS */
+
+    .sobre h2,
+    .membros h2,
+    .membros-pagina h2,
+    .eventos-inicio h2,
+    .pagina-eventos h2 {
+        font-size: 25px;
+    }
+
+
+}
