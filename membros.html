@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Membros | SA Mistery</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div class="identidade">
+            <img src="assets/logo.webp" alt="Logo SA Mistery">
+            <h2>SA丶ᴍɪꜱᴛᴇʀʏ</h2>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Início</a>
+            <a href="membros.html">Membros</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- TÍTULO DA PÁGINA -->
+
+        <section class="membros-pagina">
+
+            <div class="membros-titulo">
+
+                <span>NOSSA COMUNIDADE</span>
+
+                <h1>INTEGRANTES DO CLÃ</h1>
+
+                <p>
+                    Conheça todos os integrantes oficiais
+                    da SA丶ᴍɪꜱᴛᴇʀʏ.
+                </p>
+
+            </div>
+
+
+            <!-- PESQUISA E FILTROS -->
+
+            <div class="filtros-membros">
+
+                <input
+                    type="text"
+                    id="pesquisaMembros"
+                    placeholder="Pesquisar nickname..."
+                >
+
+                <select id="filtroCargo">
+                    <option value="TODOS">Todos os cargos</option>
+                    <option value="LIDER">Líder</option>
+                    <option value="SUB-LÍDER">Sub-líder</option>
+                    <option value="MEMBRO">Membro</option>
+                </select>
+
+            </div>
+
+
+            <!-- LISTA DE MEMBROS -->
+
+            <div class="lista-membros" id="listaMembrosCompleta">
+
+                <p>Carregando integrantes...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <p>© 2026 SA丶ᴍɪꜱᴛᴇʀʏ — Todos os direitos reservados.</p>
+
+    </footer>
+
+</body>
+
+</html>

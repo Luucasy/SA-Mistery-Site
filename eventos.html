@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Eventos | SA Mistery</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <div class="identidade">
+            <img src="assets/logo.webp" alt="Logo SA Mistery">
+            <h2>SA丶ᴍɪꜱᴛᴇʀʏ</h2>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Início</a>
+            <a href="membros.html">Membros</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+    </header>
+
+    <main class="pagina-eventos">
+
+        <section class="eventos-titulo">
+
+            <span>NOSSA COMPETITIVIDADE</span>
+
+            <h1>EVENTOS E CAMPEONATOS</h1>
+
+            <p>
+                Acompanhe os próximos desafios e atividades
+                da SA丶ᴍɪꜱᴛᴇʀʏ.
+            </p>
+
+        </section>
+
+        <section class="formulario-evento" id="areaCriarEvento" hidden>
+
+            <h2>PUBLICAR NOVO EVENTO</h2>
+
+            <form id="formularioEvento">
+
+                <label for="tituloEvento">Nome do evento</label>
+                <input
+                    type="text"
+                    id="tituloEvento"
+                    placeholder="Ex: Campeonato SA Mistery"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="descricaoEvento">Descrição</label>
+                <textarea
+                    id="descricaoEvento"
+                    placeholder="Descreva as informações e regras do evento..."
+                    maxlength="1000"
+                    rows="5"
+                    required
+                ></textarea>
+
+                <label for="dataEvento">Data e horário</label>
+                <input
+                    type="datetime-local"
+                    id="dataEvento"
+                    required
+                >
+
+                <button type="submit">PUBLICAR EVENTO</button>
+
+            </form>
+
+        </section>
+
+        <section class="lista-eventos" id="listaEventos">
+            <p>Carregando eventos...</p>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+
+        <p>© 2026 SA丶ᴍɪꜱᴛᴇʀʏ — Todos os direitos reservados.</p>
+
+        <span>Uma equipe. Uma identidade. Uma só velocidade.</span>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+# Pastas de dependências e arquivos compilados (caso use no futuro)
+node_modules/
+dist/
+build/
+.cache/
+
+# Arquivos de senhas e chaves privadas locais
+.env
+.env.*
+!.env.example
+
+# Arquivos ocultos do Windows, Mac e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs e arquivos temporários
+*.log

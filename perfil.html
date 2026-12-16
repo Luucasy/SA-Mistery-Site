@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil | SA Mistery</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="identidade">
+            <img src="assets/logo.webp" alt="Logo SA Mistery">
+            <h2>SA丶ᴍɪꜱᴛᴇʀʏ</h2>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Início</a>
+            <a href="membros.html">Membros</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="pagina-login">
+
+        <div class="caixa-login caixa-perfil">
+
+            <h1>SA丶ᴍɪꜱᴛᴇʀʏ</h1>
+
+            <p class="subtitulo-login">
+                PERSONALIZE SEU PERFIL
+            </p>
+
+            <div class="preview-foto">
+                <img id="fotoAtual" src="" alt="Foto de perfil">
+                <p id="textoFotoAtual">Sua foto aparecerá aqui</p>
+            </div>
+
+            <form id="formPerfil">
+
+                <label for="nicknamePerfil">
+                    Nickname no jogo
+                </label>
+
+                <input
+                    type="text"
+                    id="nicknamePerfil"
+                    placeholder="Seu nickname"
+                    required
+                >
+
+                <label for="biografia">Minha biografia</label>
+
+                <textarea
+                    id="biografia"
+                    placeholder="Conte um pouco sobre você..."
+                    maxlength="300"
+                    rows="4"
+                ></textarea>
+
+                <label for="novaFoto">
+                    Escolher foto de perfil
+                </label>
+
+                <input
+                    type="file"
+                    id="novaFoto"
+                    accept="image/png, image/jpeg, image/webp"
+                >
+
+                <button type="submit">
+                    SALVAR ALTERAÇÕES
+                </button>
+
+            </form>
+
+            <a href="index.html" class="voltar-site">
+                Voltar ao site
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
