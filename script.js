@@ -1,3 +1,4 @@
+
 // ==========================================
 // CONEXÃO COM O SUPABASE
 // ==========================================
@@ -489,9 +490,73 @@ if (listaPendentes && listaMembros) {
 // MEU PERFIL
 // ==========================================
 
+
 const formularioPerfil = document.getElementById("formPerfil");
 
 if (formularioPerfil) {
+
+    // CAMPOS DE REDES SOCIAIS
+
+    const areaRedesSociais = document.createElement("div");
+    areaRedesSociais.className = "campos-redes-sociais";
+
+    areaRedesSociais.innerHTML = `
+        <h3>MINHAS REDES SOCIAIS</h3>
+
+        <label for="instagramPerfil">Instagram</label>
+        <input
+            type="text"
+            id="instagramPerfil"
+            placeholder="https://www.instagram.com/seuusuario"
+            maxlength="300"
+        >
+
+        <label for="tiktokPerfil">TikTok</label>
+        <input
+            type="text"
+            id="tiktokPerfil"
+            placeholder="https://www.tiktok.com/@seuusuario"
+            maxlength="300"
+        >
+
+        <p>Deixe em branco se não quiser divulgar alguma rede.</p>
+    `;
+
+    const botaoEnviarPerfil = formularioPerfil.querySelector(
+        'button[type="submit"], input[type="submit"]'
+    );
+
+    if (botaoEnviarPerfil) {
+        formularioPerfil.insertBefore(areaRedesSociais, botaoEnviarPerfil);
+    } else {
+        formularioPerfil.appendChild(areaRedesSociais);
+    }
+
+
+    // VALIDAR LINKS DAS REDES SOCIAIS
+
+    function linkSocialValido(link, dominio) {
+
+        if (!link) return true;
+
+        try {
+            const url = new URL(link);
+
+            return (
+                url.protocol === "https:" &&
+                (
+                    url.hostname === dominio ||
+                    url.hostname.endsWith("." + dominio)
+                )
+            );
+
+        } catch {
+            return false;
+        }
+    }
+
+
+    // CARREGAR MEU PERFIL
 
     async function carregarMeuPerfil() {
 
@@ -506,7 +571,7 @@ if (formularioPerfil) {
 
         const { data: perfil, error } = await supabaseClient
             .from("perfis")
-            .select("nickname, foto_url, biografia")
+            .select("nickname, foto_url, biografia, instagram_url, tiktok_url")
             .eq("id", usuarioData.user.id)
             .single();
 
@@ -518,6 +583,12 @@ if (formularioPerfil) {
 
         document.getElementById("nicknamePerfil").value = perfil.nickname;
         document.getElementById("biografia").value = perfil.biografia || "";
+
+        document.getElementById("instagramPerfil").value =
+            perfil.instagram_url || "";
+
+        document.getElementById("tiktokPerfil").value =
+            perfil.tiktok_url || "";
 
         const fotoAtual = document.getElementById("fotoAtual");
         const textoFotoAtual = document.getElementById("textoFotoAtual");
@@ -533,7 +604,6 @@ if (formularioPerfil) {
     }
 
     carregarMeuPerfil();
-
 
     // PRÉVIA DA NOVA FOTO
 
@@ -583,12 +653,36 @@ if (formularioPerfil) {
         evento.preventDefault();
 
         const nickname = document
-            .getElementById("nicknamePerfil")
-            .value.trim();
+    .getElementById("nicknamePerfil")
+    .value.trim();
 
         const biografia = document
-            .getElementById("biografia")
-            .value.trim();
+    .getElementById("biografia")
+    .value.trim();
+
+     // REDES SOCIAIS
+
+        const instagram = document
+    .getElementById("instagramPerfil")
+    .value.trim();
+
+        const tiktok = document
+    .getElementById("tiktokPerfil")
+    .value.trim();
+
+     // VALIDAR INSTAGRAM
+
+    if (!linkSocialValido(instagram, "instagram.com")) {
+    mostrarNotificacao("Informe um link válido do Instagram!", "aviso");
+    return;
+}
+
+     // VALIDAR TIKTOK
+
+    if (!linkSocialValido(tiktok, "tiktok.com")) {
+    mostrarNotificacao("Informe um link válido do TikTok!", "aviso");
+    return;
+}
 
         const arquivo = campoNovaFoto ? campoNovaFoto.files[0] : null;
 
@@ -613,8 +707,10 @@ if (formularioPerfil) {
         const usuario = usuarioData.user;
 
         let atualizacao = {
-            nickname: nickname,
-            biografia: biografia
+         nickname: nickname,
+         biografia: biografia,
+         instagram_url: instagram || null,
+         tiktok_url: tiktok || null
         };
 
         if (arquivo) {
@@ -653,14 +749,15 @@ if (formularioPerfil) {
                 .eq("id", usuario.id);
 
         if (erroAtualizacao) {
-        mostrarNotificacao(
-         "Erro ao salvar perfil: " + erroAtualizacao.message,
-         "erro"
-         );
+            mostrarNotificacao(
+                "Erro ao salvar perfil: " + erroAtualizacao.message,
+                "erro"
+            );
 
-    console.error(erroAtualizacao);
-    return;
-}
+            console.error(erroAtualizacao);
+            return;
+        }
+
         mostrarNotificacao("Perfil atualizado com sucesso! 💚", "sucesso");
 
         await carregarMeuPerfil();
@@ -672,27 +769,54 @@ if (formularioPerfil) {
 // CONTROLE DO MENU DE LOGIN, PERFIL E ADMINISTRAÇÃO
 // ==========================================
 
+
 async function atualizarMenuUsuario() {
 
     const linkMeuPerfil = document.getElementById("linkMeuPerfil");
     const linkLogin = document.getElementById("linkLogin");
     const linkAdministracao = document.getElementById("linkAdministracao");
+    const botaoSair = document.getElementById("botaoSair");
+    
+    // ESCONDER OS LINKS INICIALMENTE
 
-    if (!linkMeuPerfil || !linkLogin) return;
+    if (linkMeuPerfil) linkMeuPerfil.style.display = "none";
+    if (linkAdministracao) linkAdministracao.style.display = "none";
+    if (botaoSair) botaoSair.style.display = "none";
 
-    // Esconde a administração enquanto verifica a conta
-    if (linkAdministracao) {
-        linkAdministracao.style.display = "none";
-    }
+    // VERIFICAR USUÁRIO LOGADO
 
     const { data: { user }, error } =
         await supabaseClient.auth.getUser();
 
     if (error || !user) {
-        linkMeuPerfil.style.display = "none";
-        linkLogin.style.display = "inline-block";
+
+        if (linkLogin) linkLogin.style.display = "inline-block";
+
         return;
     }
+
+    // USUÁRIO ESTÁ LOGADO
+
+    if (botaoSair) {
+        botaoSair.style.display = "inline-block";
+
+        botaoSair.onclick = async function (evento) {
+
+            evento.preventDefault();
+
+            const { error } = await supabaseClient.auth.signOut();
+
+            if (error) {
+                alert("Não foi possível sair da conta. Tente novamente.");
+                console.error(error);
+                return;
+            }
+
+            window.location.href = "login.html";
+        };
+    }
+
+    // BUSCAR PERFIL DO USUÁRIO
 
     const { data: perfil, error: erroPerfil } =
         await supabaseClient
@@ -702,16 +826,24 @@ async function atualizarMenuUsuario() {
             .maybeSingle();
 
     if (erroPerfil || !perfil || !perfil.aprovado) {
-        linkMeuPerfil.style.display = "none";
-        linkLogin.style.display = "inline-block";
+
+        if (linkLogin) linkLogin.style.display = "inline-block";
+
         return;
     }
 
-    // Usuário aprovado
-    linkMeuPerfil.style.display = "inline-block";
-    linkLogin.style.display = "none";
+    // MOSTRAR MEU PERFIL
 
-    // Somente LÍDER e SUB-LÍDER visualizam Administração
+    if (linkMeuPerfil) {
+        linkMeuPerfil.style.display = "inline-block";
+    }
+
+    if (linkLogin) {
+        linkLogin.style.display = "none";
+    }
+
+    // MOSTRAR ADMINISTRAÇÃO PARA LIDERANÇA
+
     if (
         linkAdministracao &&
         ["LIDER", "SUB-LÍDER"].includes(perfil.cargo)
@@ -721,6 +853,30 @@ async function atualizarMenuUsuario() {
 }
 
 atualizarMenuUsuario();
+
+// CONTROLE DE ACESSO AO GRUPO DO WHATSAPP
+
+const linkWhatsApp = document.getElementById("linkWhatsApp");
+
+if (linkWhatsApp) {
+
+    linkWhatsApp.addEventListener("click", async function (evento) {
+
+        evento.preventDefault();
+
+        const { data: { user }, error } =
+            await supabaseClient.auth.getUser();
+
+        if (error || !user) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        window.location.href = linkWhatsApp.href;
+
+    });
+
+}
 
 // ==========================================
 // MEMBROS NA PÁGINA INICIAL
@@ -762,14 +918,10 @@ if (listaMembrosSite) {
             cartao.className = "cartao-membro";
             cartao.style.cursor = "pointer";
 
-            // ABRIR PERFIL AO CLICAR
-
             cartao.addEventListener("click", function() {
-
                 window.location.href =
                     "visualizar-perfil.html?id=" +
                     encodeURIComponent(membro.id);
-
             });
 
             if (membro.cargo === "LIDER") {
@@ -784,14 +936,10 @@ if (listaMembrosSite) {
             foto.className = "foto-membro";
 
             if (membro.foto_url) {
-
                 const imagem = document.createElement("img");
-
                 imagem.src = membro.foto_url;
                 imagem.alt = "Foto de " + membro.nickname;
-
                 foto.appendChild(imagem);
-
             } else {
                 foto.textContent = "🏎️";
             }
@@ -888,11 +1036,9 @@ if (listaMembrosCompleta) {
             cartao.style.cursor = "pointer";
 
             cartao.addEventListener("click", function() {
-
                 window.location.href =
                     "visualizar-perfil.html?id=" +
                     encodeURIComponent(membro.id);
-
             });
 
             if (membro.cargo === "LIDER") {
@@ -907,14 +1053,10 @@ if (listaMembrosCompleta) {
             foto.className = "foto-membro";
 
             if (membro.foto_url) {
-
                 const imagem = document.createElement("img");
-
                 imagem.src = membro.foto_url;
                 imagem.alt = "Foto de " + membro.nickname;
-
                 foto.appendChild(imagem);
-
             } else {
                 foto.textContent = "🏎️";
             }
@@ -978,7 +1120,6 @@ if (listaMembrosCompleta) {
     }
 
     pesquisaMembros.addEventListener("input", filtrarMembros);
-
     filtroCargo.addEventListener("change", filtrarMembros);
 
     carregarTodosOsMembros();
@@ -996,7 +1137,6 @@ if (perfilPublico) {
     async function carregarPerfilPublico() {
 
         const parametros = new URLSearchParams(window.location.search);
-
         const idMembro = parametros.get("id");
 
         if (!idMembro) {
@@ -1006,13 +1146,12 @@ if (perfilPublico) {
 
         const { data: membro, error } = await supabaseClient
             .from("perfis")
-            .select("id, nickname, foto_url, cargo, biografia")
+            .select("id, nickname, foto_url, cargo, biografia, instagram_url, tiktok_url")
             .eq("id", idMembro)
             .eq("aprovado", true)
             .maybeSingle();
 
         if (error || !membro) {
-
             console.error("Erro ao carregar perfil:", error);
 
             perfilPublico.textContent =
@@ -1027,14 +1166,12 @@ if (perfilPublico) {
         let corCargo = "#19F51B";
 
         if (membro.cargo === "LIDER") {
-
             nomeCargo = "👑 LÍDER";
             descricao = "Fundador do clã";
             classeCargo = "cartao-lider";
             corCargo = "#FFD700";
 
         } else if (membro.cargo === "SUB-LÍDER") {
-
             nomeCargo = "⚡ SUB-LÍDER";
             descricao = "Equipe de liderança";
             classeCargo = "cartao-sub-lider";
@@ -1042,9 +1179,7 @@ if (perfilPublico) {
         }
 
         const cartao = document.createElement("div");
-
-        cartao.className =
-            "cartao-perfil-publico " + classeCargo;
+        cartao.className = "cartao-perfil-publico " + classeCargo;
 
 
         // FOTO
@@ -1053,7 +1188,6 @@ if (perfilPublico) {
         foto.className = "foto-perfil-publico";
 
         const imagem = document.createElement("img");
-
         imagem.alt = "Foto de " + membro.nickname;
         imagem.src = membro.foto_url || "assets/logo.webp";
 
@@ -1063,7 +1197,6 @@ if (perfilPublico) {
         // CARGO
 
         const cargo = document.createElement("span");
-
         cargo.className = "cargo-perfil-publico";
         cargo.style.color = corCargo;
         cargo.textContent = nomeCargo;
@@ -1072,14 +1205,12 @@ if (perfilPublico) {
         // NICKNAME
 
         const nome = document.createElement("h1");
-
         nome.textContent = "SA丶" + membro.nickname;
 
 
         // DESCRIÇÃO DO CARGO
 
         const texto = document.createElement("p");
-
         texto.className = "descricao-perfil-publico";
         texto.textContent = descricao;
 
@@ -1087,7 +1218,6 @@ if (perfilPublico) {
         // BIOGRAFIA
 
         const biografia = document.createElement("p");
-
         biografia.className = "biografia-publica";
 
         biografia.textContent =
@@ -1098,7 +1228,6 @@ if (perfilPublico) {
         // DETALHES
 
         const detalhes = document.createElement("div");
-
         detalhes.className = "detalhes-perfil-publico";
 
         const detalheNickname = document.createElement("p");
@@ -1113,12 +1242,83 @@ if (perfilPublico) {
         detalhes.appendChild(detalheNickname);
         detalhes.appendChild(detalheCargo);
         detalhes.appendChild(detalheClan);
+        // REDES SOCIAIS
+
+        const redesSociais = document.createElement("div");
+        redesSociais.className = "redes-sociais-publicas";
+
+        const tituloRedes = document.createElement("h3");
+        tituloRedes.textContent = "REDES SOCIAIS";
+
+        redesSociais.appendChild(tituloRedes);
+
+         // INSTAGRAM
+
+        if (membro.instagram_url) {
+       const linkInstagram = document.createElement("a");
+
+       linkInstagram.href = membro.instagram_url;
+       linkInstagram.target = "_blank";
+       linkInstagram.rel = "noopener noreferrer";
+
+       const logoInstagram = document.createElement("img");
+
+       logoInstagram.src = "https://cdn.simpleicons.org/instagram/E4405F";
+       logoInstagram.alt = "Instagram";
+       logoInstagram.className = "logo-rede-social";
+
+       linkInstagram.appendChild(logoInstagram);
+
+      const nomeInstagram = document.createElement("span");
+      nomeInstagram.textContent = "Instagram";
+
+      linkInstagram.appendChild(nomeInstagram);
+
+      redesSociais.appendChild(linkInstagram);
+
+    }
+
+       // TIKTOK
+
+    if (membro.tiktok_url) {
+    const linkTikTok = document.createElement("a");
+
+    linkTikTok.href = membro.tiktok_url;
+    linkTikTok.target = "_blank";
+    linkTikTok.rel = "noopener noreferrer";
+
+    const logoTikTok = document.createElement("img");
+
+     logoTikTok.src = "https://cdn.simpleicons.org/tiktok/FFFFFF";
+     logoTikTok.alt = "TikTok";
+     logoTikTok.className = "logo-rede-social";
+
+     linkTikTok.appendChild(logoTikTok);
+
+     const nomeTikTok = document.createElement("span");
+     nomeTikTok.textContent = "TikTok";
+
+     linkTikTok.appendChild(nomeTikTok);
+
+     redesSociais.appendChild(linkTikTok);
+}
+
+      // CASO NÃO TENHA REDES CADASTRADAS
+
+      if (!membro.instagram_url && !membro.tiktok_url) {
+      const mensagemRedes = document.createElement("p");
+
+      mensagemRedes.textContent =
+        "Este integrante ainda não adicionou suas redes sociais.";
+
+      redesSociais.appendChild(mensagemRedes);
+    
+    }
 
 
         // BOTÃO VOLTAR
 
         const voltar = document.createElement("a");
-
         voltar.href = "membros.html";
         voltar.className = "voltar-membros";
         voltar.textContent = "← VOLTAR AOS MEMBROS";
@@ -1133,9 +1333,9 @@ if (perfilPublico) {
         cartao.appendChild(biografia);
         cartao.appendChild(detalhes);
         cartao.appendChild(voltar);
+        cartao.appendChild(redesSociais);
 
         perfilPublico.innerHTML = "";
-
         perfilPublico.appendChild(cartao);
     }
 
@@ -1143,10 +1343,9 @@ if (perfilPublico) {
 }
 
 
-
- // ==========================================
- // SISTEMA DE EVENTOS E INSCRIÇÕES
- // ==========================================
+// ==========================================
+// SISTEMA DE EVENTOS E INSCRIÇÕES
+// ==========================================
 
 const areaCriarEvento = document.getElementById("areaCriarEvento");
 const formularioEvento = document.getElementById("formularioEvento");
@@ -1157,6 +1356,7 @@ if (listaEventos) {
     let usuarioAtual = null;
     let perfilAtual = null;
     let podeGerenciarEventos = false;
+
 
     // VERIFICAR USUÁRIO E PERMISSÕES
 
@@ -1236,14 +1436,12 @@ if (listaEventos) {
         }
 
         const contador = document.createElement("p");
-
         contador.textContent =
             "Total de inscritos: " + inscricoes.length;
 
         areaInscritos.appendChild(contador);
 
         if (inscricoes.length === 0) {
-
             const mensagem = document.createElement("p");
             mensagem.textContent = "Ninguém se inscreveu ainda.";
 
@@ -1285,6 +1483,212 @@ if (listaEventos) {
     }
 
 
+    // PAINEL INTERNO DE EDIÇÃO DE EVENTOS
+
+    function abrirPainelEdicao(evento) {
+
+        const painelAnterior = document.getElementById("painelEdicaoEvento");
+
+        if (painelAnterior) {
+            painelAnterior.remove();
+        }
+
+        const dataAtual = new Date(evento.data_evento);
+
+        const dataLocal = new Date(
+            dataAtual.getTime() -
+            dataAtual.getTimezoneOffset() * 60000
+        ).toISOString().slice(0, 16);
+
+        const painel = document.createElement("section");
+        painel.id = "painelEdicaoEvento";
+        painel.className = "painel-edicao-evento";
+
+        painel.innerHTML = `
+            <h2>EDITAR EVENTO</h2>
+
+            <p class="subtitulo-edicao">
+                Altere as informações do evento selecionado.
+            </p>
+
+            <form id="formEdicaoEvento">
+
+                <label for="editarTitulo">Nome do evento</label>
+                <input
+                    type="text"
+                    id="editarTitulo"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="editarDescricao">Descrição</label>
+                <textarea
+                    id="editarDescricao"
+                    maxlength="1000"
+                    rows="5"
+                    required
+                ></textarea>
+
+                <label for="editarData">Data e horário</label>
+                <input
+                    type="datetime-local"
+                    id="editarData"
+                    required
+                >
+
+                <label for="editarStatus">Status do evento</label>
+                <select id="editarStatus" required>
+                    <option value="PROXIMO">PRÓXIMO</option>
+                    <option value="EM ANDAMENTO">EM ANDAMENTO</option>
+                    <option value="ENCERRADO">ENCERRADO</option>
+                </select>
+
+                <div class="acoes-edicao-evento">
+
+                    <button type="submit" class="botao-salvar-edicao">
+                        SALVAR ALTERAÇÕES
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelarEdicaoEvento"
+                        class="botao-cancelar-edicao"
+                    >
+                        CANCELAR
+                    </button>
+
+                </div>
+
+                <p
+                    id="mensagemEdicaoEvento"
+                    class="mensagem-edicao-evento"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+        `;
+
+
+        // PREENCHER OS CAMPOS
+
+        painel.querySelector("#editarTitulo").value = evento.titulo;
+        painel.querySelector("#editarDescricao").value = evento.descricao;
+        painel.querySelector("#editarData").value = dataLocal;
+        painel.querySelector("#editarStatus").value = evento.status;
+
+
+        // MOSTRAR O PAINEL
+
+        listaEventos.parentNode.insertBefore(painel, listaEventos);
+
+        painel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+
+        // CANCELAR EDIÇÃO
+
+        painel.querySelector("#cancelarEdicaoEvento").addEventListener("click", function() {
+            painel.remove();
+        });
+
+
+        // SALVAR EDIÇÃO
+
+        painel.querySelector("#formEdicaoEvento").addEventListener("submit", async function(eventoForm) {
+
+            eventoForm.preventDefault();
+
+            const mensagem = painel.querySelector("#mensagemEdicaoEvento");
+            const botaoSalvar = painel.querySelector(".botao-salvar-edicao");
+
+            if (!podeGerenciarEventos || !usuarioAtual) {
+                mensagem.textContent =
+                    "Você não tem permissão para editar eventos.";
+
+                mensagem.className = "mensagem-edicao-evento erro";
+                return;
+            }
+
+            const novoTitulo = painel.querySelector("#editarTitulo").value.trim();
+            const novaDescricao = painel.querySelector("#editarDescricao").value.trim();
+            const novaData = painel.querySelector("#editarData").value;
+            const novoStatus = painel.querySelector("#editarStatus").value;
+
+            if (!novoTitulo || !novaDescricao || !novaData) {
+                mensagem.textContent = "Preencha todos os campos!";
+                mensagem.className = "mensagem-edicao-evento erro";
+                return;
+            }
+
+            const dataConvertida = new Date(novaData);
+
+            if (
+                !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(novaData) ||
+                Number.isNaN(dataConvertida.getTime())
+            ) {
+                mensagem.textContent = "Informe uma data válida!";
+                mensagem.className = "mensagem-edicao-evento erro";
+                return;
+            }
+
+            const statusPermitidos = [
+                "PROXIMO",
+                "EM ANDAMENTO",
+                "ENCERRADO"
+            ];
+
+            if (!statusPermitidos.includes(novoStatus)) {
+                mensagem.textContent = "Status inválido!";
+                mensagem.className = "mensagem-edicao-evento erro";
+                return;
+            }
+
+            botaoSalvar.disabled = true;
+            botaoSalvar.textContent = "SALVANDO...";
+
+            mensagem.textContent = "";
+            mensagem.className = "mensagem-edicao-evento";
+
+            const { error } = await supabaseClient
+                .from("eventos")
+                .update({
+                    titulo: novoTitulo,
+                    descricao: novaDescricao,
+                    data_evento: dataConvertida.toISOString(),
+                    status: novoStatus
+                })
+                .eq("id", evento.id);
+
+            if (error) {
+
+                console.error("Erro ao editar evento:", error);
+
+                mensagem.textContent =
+                    "Erro ao salvar: " + error.message;
+
+                mensagem.className = "mensagem-edicao-evento erro";
+
+                botaoSalvar.disabled = false;
+                botaoSalvar.textContent = "SALVAR ALTERAÇÕES";
+
+                return;
+            }
+
+            mensagem.textContent =
+                "EVENTO ATUALIZADO COM SUCESSO! 💚";
+
+            mensagem.className = "mensagem-edicao-evento sucesso";
+
+            botaoSalvar.textContent = "SALVO!";
+
+            // Atualiza os cartões sem remover o painel
+            await carregarEventos();
+        });
+    }
+
+
     // CARREGAR EVENTOS
 
     async function carregarEventos() {
@@ -1310,8 +1714,10 @@ if (listaEventos) {
         if (!eventos || eventos.length === 0) {
             listaEventos.textContent =
                 "Nenhum evento publicado no momento.";
+
             return;
         }
+
 
         // CRIAR CARTÕES
 
@@ -1383,14 +1789,11 @@ if (listaEventos) {
                         botao.type = "button";
 
                         if (minhaInscricao) {
-
                             botao.textContent = "CANCELAR INSCRIÇÃO";
-                            botao.className = "botao-excluir-evento";
-
+                            botao.className = "botao-inscricao-cancelar";
                         } else {
-
                             botao.textContent = "INSCREVER-SE";
-                            botao.className = "botao-editar-evento";
+                            botao.className = "botao-inscricao";
                         }
 
                         botao.addEventListener("click", async function() {
@@ -1423,16 +1826,16 @@ if (listaEventos) {
                                 console.error(resultado.error);
 
                                 if (resultado.error.code === "23505") {
-                                mostrarNotificacao(
-                                  "Você já está inscrito neste evento!",
-                                  "aviso"
-                                  );
+                                    mostrarNotificacao(
+                                        "Você já está inscrito neste evento!",
+                                        "aviso"
+                                    );
                                 } else {
-                                 mostrarNotificacao(
-                                 "Erro na inscrição: " + resultado.error.message,
-                                  "erro"
-                                  );
-                               }
+                                    mostrarNotificacao(
+                                        "Erro na inscrição: " + resultado.error.message,
+                                        "erro"
+                                    );
+                                }
 
                                 botao.disabled = false;
 
@@ -1445,9 +1848,9 @@ if (listaEventos) {
 
                             mostrarNotificacao(
                                 minhaInscricao
-                                   ? "Inscrição cancelada com sucesso!"
-                                   : "Você está inscrito no evento! 💚",
-                              "sucesso"
+                                    ? "Inscrição cancelada com sucesso!"
+                                    : "Você está inscrito no evento! 💚",
+                                "sucesso"
                             );
 
                             await carregarEventos();
@@ -1508,6 +1911,7 @@ if (listaEventos) {
                 const acoes = document.createElement("div");
                 acoes.className = "acoes-evento";
 
+
                 // EDITAR
 
                 const botaoEditar = document.createElement("button");
@@ -1515,101 +1919,8 @@ if (listaEventos) {
                 botaoEditar.className = "botao-editar-evento";
                 botaoEditar.textContent = "EDITAR";
 
-                botaoEditar.addEventListener("click", async function() {
-
-                    const novoTitulo = prompt(
-                        "Nome do evento:",
-                        evento.titulo
-                    );
-
-                    if (novoTitulo === null) return;
-
-                    if (!novoTitulo.trim()) {
-                        mostrarNotificacao("O nome não pode ficar vazio!", "erro");
-                        return;
-                    }
-
-                    const novaDescricao = prompt(
-                        "Descrição:",
-                        evento.descricao
-                    );
-
-                    if (novaDescricao === null) return;
-
-                    if (!novaDescricao.trim()) {
-                        mostrarNotificacao("A descrição não pode ficar vazia!", "erro");
-                        return;
-                    }
-
-                    const dataAtual = new Date(evento.data_evento);
-
-                    const dataLocal = new Date(
-                        dataAtual.getTime() -
-                        dataAtual.getTimezoneOffset() * 60000
-                    ).toISOString().slice(0, 16);
-
-                    const novaData = prompt(
-                        "Data e horário (AAAA-MM-DDTHH:MM):",
-                        dataLocal
-                    );
-
-                    if (novaData === null) return;
-
-                    if (
-                        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(novaData) ||
-                        Number.isNaN(new Date(novaData).getTime())
-                    ) {
-                        mostrarNotificacao("Informe uma data válida!", "erro");
-                        return;
-                    }
-
-                    const novoStatus = prompt(
-                        "Status: PROXIMO, EM ANDAMENTO ou ENCERRADO",
-                        evento.status
-                    );
-
-                    if (novoStatus === null) return;
-
-                    const statusNormalizado =
-                        novoStatus.trim().toUpperCase();
-
-                    const statusPermitidos = [
-                        "PROXIMO",
-                        "EM ANDAMENTO",
-                        "ENCERRADO"
-                    ];
-
-                    if (!statusPermitidos.includes(statusNormalizado)) {
-                        mostrarNotificacao("Status inválido!", "erro");
-                        return;
-                    }
-
-                    botaoEditar.disabled = true;
-                    botaoEditar.textContent = "SALVANDO...";
-
-                    const { error } = await supabaseClient
-                        .from("eventos")
-                        .update({
-                            titulo: novoTitulo.trim(),
-                            descricao: novaDescricao.trim(),
-                            data_evento: new Date(novaData).toISOString(),
-                            status: statusNormalizado
-                        })
-                        .eq("id", evento.id);
-
-                    if (error) {
-
-                        mostrarNotificacao("Erro ao editar: " + error.message, "erro");
-                        console.error(error);
-
-                        botaoEditar.disabled = false;
-                        botaoEditar.textContent = "EDITAR";
-                        return;
-                    }
-
-                    mostrarNotificacao("Evento atualizado com sucesso! 💚", "sucesso");
-
-                    await carregarEventos();
+                botaoEditar.addEventListener("click", function() {
+                    abrirPainelEdicao(evento);
                 });
 
 
@@ -1826,6 +2137,7 @@ if (listaEventosInicio) {
 
     carregarEventosInicio();
 }
+
 
 // =====================================
 // SISTEMA DE NOTIFICAÇÕES PERSONALIZADAS
