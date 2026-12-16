@@ -1,0 +1,1378 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    width: 100%;
+    height: 85px;
+    background-color: #101820;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 50px;
+    border-bottom: 2px solid #19F51B;
+}
+
+/* IDENTIDADE DO CLÃ */
+
+.identidade {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.identidade img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.identidade h2 {
+    color: #19F51B;
+    font-size: 20px;
+}
+
+/* MENU */
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #19F51B;
+}
+
+/* BANNER PRINCIPAL */
+
+.banner {
+    min-height: 550px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 60px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #050505 10%,
+            rgba(5, 5, 5, 0.75) 50%,
+            rgba(5, 5, 5, 0.2)
+        ),
+        url("assets/banner.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.banner-conteudo {
+    max-width: 600px;
+}
+
+.subtitulo {
+    color: #19F51B;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.banner h1 {
+    font-size: 55px;
+    color: white;
+    margin: 20px 0;
+}
+
+.banner p {
+    color: #cccccc;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.botao {
+    display: inline-block;
+    padding: 15px 25px;
+
+    background-color: #19F51B;
+    color: black;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: #0879D1;
+    color: white;
+}
+
+.banner {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #050505 5%,
+            rgba(5, 5, 5, 0.85) 35%,
+            rgba(5, 5, 5, 0.1) 100%
+        ),
+        url("assets/banner_sa_mistery.png");
+
+    background-size: 70% 100%;
+    background-position: right;
+    background-repeat: no-repeat;
+}
+
+.sobre {
+    padding: 90px 60px;
+    background-color: #101820;
+    text-align: center;
+}
+
+.sobre-titulo span {
+    color: #19F51B;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.sobre-titulo h2 {
+    font-size: 35px;
+    margin-top: 12px;
+    color: white;
+}
+
+.sobre-descricao {
+    max-width: 650px;
+    margin: 25px auto 50px;
+    color: #cccccc;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.sobre-destaques {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.destaque {
+    background-color: #050505;
+    border: 1px solid #0879D1;
+    padding: 30px;
+    min-width: 200px;
+}
+
+.destaque h3 {
+    color: #19F51B;
+    font-size: 30px;
+}
+
+.destaque p {
+    color: white;
+    font-size: 12px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.membros {
+    padding: 90px 60px;
+    background-color: #050505;
+    text-align: center;
+}
+
+.membros-titulo span {
+    color: #19F51B;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.membros-titulo h2 {
+    color: white;
+    font-size: 35px;
+    margin-top: 12px;
+}
+
+.membros-titulo p {
+    color: #aaa;
+    margin-top: 15px;
+}
+
+.lista-membros {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.cartao-membro {
+    width: 250px;
+    padding: 30px 20px;
+    background-color: #101820;
+    border: 1px solid #0879D1;
+    transition: 0.3s;
+}
+
+.cartao-membro:hover {
+    transform: translateY(-8px);
+    border-color: #19F51B;
+}
+
+.foto-membro {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    border: 2px solid #19F51B;
+}
+
+.cargo {
+    color: #19F51B;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.cartao-membro h3 {
+    color: white;
+    margin-top: 12px;
+    font-size: 18px;
+}
+
+.cartao-membro p {
+    color: #aaa;
+    margin-top: 10px;
+    font-size: 13px;
+}
+/* ===== PÁGINA DE LOGIN ===== */
+
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            #0879D1 0%,
+            transparent 35%
+        ),
+        #050505;
+}
+
+.caixa-login {
+    width: 100%;
+    max-width: 420px;
+    padding: 45px 35px;
+
+    background-color: #101820;
+    border: 1px solid #0879D1;
+
+    text-align: center;
+    box-shadow: 0 0 25px rgba(8, 121, 209, 0.2);
+}
+
+.caixa-login h1 {
+    color: #19F51B;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitulo-login {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+.caixa-login form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.caixa-login label {
+    color: white;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.caixa-login input {
+    padding: 14px;
+    margin-bottom: 22px;
+
+    background-color: #050505;
+    border: 1px solid #333;
+    color: white;
+
+    outline: none;
+}
+
+.caixa-login input:focus {
+    border-color: #19F51B;
+}
+
+.caixa-login button {
+    padding: 15px;
+    margin-top: 5px;
+
+    background-color: #19F51B;
+    border: none;
+
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.caixa-login button:hover {
+    background-color: #0879D1;
+    color: white;
+}
+
+.texto-cadastro {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.texto-cadastro a {
+    color: #19F51B;
+    text-decoration: none;
+}
+
+.voltar-site {
+    display: inline-block;
+    margin-top: 25px;
+
+    color: #0879D1;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* CAMPO DE FOTO DE PERFIL */
+
+.caixa-login input[type="file"] {
+    padding: 12px;
+    color: #aaa;
+    cursor: pointer;
+    border: 1px solid #0879D1;
+}
+
+.caixa-login input[type="file"]::file-selector-button {
+    background-color: #19F51B;
+    color: black;
+    border: none;
+    padding: 8px 12px;
+    margin-right: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* PRÉVIA DA FOTO */
+
+.preview-foto {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.preview-foto img {
+    display: none;
+    width: 120px;
+    height: 120px;
+    margin: 15px auto;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #19F51B;
+}
+
+.preview-foto p {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* ==================================
+   PAINEL ADMINISTRATIVO
+================================== */
+
+#listaPendentes,
+#listaMembros {
+    margin-top: 35px;
+    text-align: left;
+}
+
+#listaPendentes h2,
+#listaMembros h2 {
+    color: #19F51B;
+    font-size: 20px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+#listaPendentes > p,
+#listaMembros > p {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.cartao-pendente {
+    background-color: #050505;
+    border: 1px solid #0879D1;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.cartao-pendente:hover {
+    border-color: #19F51B;
+    transform: translateY(-3px);
+}
+
+.cartao-pendente h3 {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.cartao-pendente p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.cartao-pendente button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    background-color: #19F51B;
+    border: none;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cartao-pendente button:hover {
+    background-color: #0879D1;
+    color: white;
+}
+
+.cartao-pendente button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.caixa-admin {
+    max-width: 1000px;
+    width: 100%;
+    text-align: left;
+    padding: 45px;
+}
+
+.caixa-admin > h1,
+.caixa-admin > .subtitulo-login {
+    text-align: center;
+}
+/* SEÇÕES DO PAINEL */
+
+.secao-admin {
+    margin-top: 45px;
+    padding: 25px;
+    background-color: #0a0f14;
+    border: 1px solid #0879D1;
+}
+
+.titulo-secao-admin {
+    border-bottom: 1px solid #263746;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.titulo-secao-admin span {
+    color: #19F51B;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.titulo-secao-admin h2 {
+    color: white;
+    font-size: 22px;
+    margin-top: 8px;
+}
+/* ==================================
+   PÁGINA DE PERFIL
+================================== */
+
+.caixa-perfil {
+    max-width: 500px;
+}
+
+.caixa-perfil .preview-foto {
+    margin: 25px 0;
+}
+
+.caixa-perfil .preview-foto img {
+    display: block;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #19F51B;
+    background-color: #050505;
+}
+
+.caixa-perfil .preview-foto p {
+    margin-top: 12px;
+}
+
+.caixa-perfil form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+/* FOTOS REAIS DOS INTEGRANTES */
+
+.foto-membro img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+/* DESTAQUE DOS CARTÕES DE MEMBROS */
+
+.cartao-membro {
+    border-radius: 12px;
+    padding: 30px 20px;
+    background: linear-gradient(145deg, #101820, #080c10);
+    border: 1px solid #0879D1;
+    transition: 0.3s;
+}
+
+.cartao-membro:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(8, 121, 209, 0.2);
+}
+
+.foto-membro {
+    overflow: hidden;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+}
+
+.foto-membro img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cargo {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.cartao-membro h3 {
+    margin-top: 8px;
+    font-size: 19px;
+}
+
+/* ==================================
+   DESTAQUES DOS CARGOS
+================================== */
+
+/* LÍDER */
+
+.cartao-lider {
+    border: 2px solid #FFD700 !important;
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.15);
+}
+
+.cartao-lider .cargo {
+    color: #FFD700;
+}
+
+.cartao-lider:hover {
+    border-color: #FFF0A0 !important;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+}
+
+
+/* SUB-LÍDER */
+
+.cartao-sub-lider {
+    border: 2px solid #0879D1 !important;
+    box-shadow: 0 0 18px rgba(8, 121, 209, 0.15);
+}
+
+.cartao-sub-lider .cargo {
+    color: #35A9FF;
+}
+
+.cartao-sub-lider:hover {
+    border-color: #35A9FF !important;
+    box-shadow: 0 0 25px rgba(8, 121, 209, 0.3);
+}
+
+
+/* MEMBRO */
+
+.cartao-membro-comum {
+    border: 1px solid #19F51B;
+}
+
+.cartao-membro-comum .cargo {
+    color: #19F51B;
+}
+
+.cartao-membro-comum:hover {
+    box-shadow: 0 0 20px rgba(25, 245, 27, 0.15);
+}
+
+/* ==================================
+   PÁGINA DE MEMBROS
+================================== */
+
+.membros-pagina {
+    min-height: 80vh;
+    padding: 90px 60px;
+    background-color: #050505;
+}
+
+.membros-pagina .membros-titulo {
+    text-align: center;
+}
+
+.membros-pagina .membros-titulo span {
+    color: #19F51B;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.membros-pagina .membros-titulo h1 {
+    color: white;
+    font-size: 38px;
+    margin-top: 15px;
+}
+
+.membros-pagina .membros-titulo p {
+    color: #aaa;
+    margin-top: 15px;
+}
+
+
+/* PESQUISA E FILTROS */
+
+.filtros-membros {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 45px auto;
+    max-width: 700px;
+    flex-wrap: wrap;
+}
+
+.filtros-membros input,
+.filtros-membros select {
+    padding: 15px;
+    background-color: #101820;
+    border: 1px solid #0879D1;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.filtros-membros input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.filtros-membros select {
+    min-width: 180px;
+}
+
+.filtros-membros input:focus,
+.filtros-membros select:focus {
+    border-color: #19F51B;
+}
+
+
+/* GRADE DOS MEMBROS */
+
+#listaMembrosCompleta {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* RODAPÉ */
+
+.rodape {
+    padding: 30px;
+    background-color: #101820;
+    border-top: 1px solid #0879D1;
+    text-align: center;
+}
+
+.rodape p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.rodape span {
+    display: block;
+    color: #19F51B;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+/* ==========================================
+   PERFIL PÚBLICO DO INTEGRANTE
+========================================== */
+
+.pagina-perfil-publico {
+    min-height: 80vh;
+    padding: 80px 20px;
+    background:
+        radial-gradient(circle at top, rgba(8, 121, 209, 0.15), transparent 45%),
+        #050505;
+}
+
+.cartao-perfil-publico {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #101820, #080c10);
+    border: 1px solid #0879D1;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(8, 121, 209, 0.12);
+}
+
+.foto-perfil-publico {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #19F51B;
+    box-shadow: 0 0 20px rgba(25, 245, 27, 0.2);
+}
+
+.foto-perfil-publico img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cargo-perfil-publico {
+    display: inline-block;
+    margin-bottom: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.cartao-perfil-publico h1 {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.descricao-perfil-publico {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.detalhes-perfil-publico {
+    padding-top: 25px;
+    border-top: 1px solid #263746;
+    text-align: left;
+}
+
+.detalhes-perfil-publico p {
+    color: #aaa;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.detalhes-perfil-publico strong {
+    color: #19F51B;
+}
+
+.voltar-membros {
+    display: inline-block;
+    margin-top: 30px;
+    color: #0879D1;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.voltar-membros:hover {
+    color: #19F51B;
+}
+.biografia-publica {
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto 30px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   PÁGINA DE EVENTOS
+========================================== */
+
+.pagina-eventos {
+    min-height: 80vh;
+    padding: 90px 60px;
+    background:
+        radial-gradient(circle at top, rgba(8, 121, 209, 0.15), transparent 45%),
+        #050505;
+}
+
+.eventos-titulo {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.eventos-titulo span {
+    color: #19F51B;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.eventos-titulo h1 {
+    color: white;
+    font-size: 38px;
+    margin-top: 15px;
+}
+
+.eventos-titulo p {
+    color: #aaa;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.lista-eventos {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cartao-evento {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: linear-gradient(145deg, #101820, #080c10);
+    border: 1px solid #0879D1;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.cartao-evento:hover {
+    transform: translateY(-5px);
+    border-color: #19F51B;
+    box-shadow: 0 8px 25px rgba(25, 245, 27, .12);
+}
+
+.cartao-evento h2 {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.cartao-evento p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.status-evento {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 7px 12px;
+    background-color: rgba(25, 245, 27, .1);
+    color: #19F51B;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .pagina-eventos {
+        padding: 60px 20px;
+    }
+
+    .eventos-titulo h1 {
+        font-size: 28px;
+    }
+}
+
+/* ==========================================
+   FORMULÁRIO DE EVENTOS
+========================================== */
+
+.formulario-evento {
+    max-width: 750px;
+    margin: 0 auto 60px;
+    padding: 35px;
+    background: linear-gradient(145deg, #101820, #080c10);
+    border: 1px solid #19F51B;
+    border-radius: 12px;
+}
+
+.formulario-evento h2 {
+    color: #19F51B;
+    font-size: 22px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.formulario-evento form {
+    display: flex;
+    flex-direction: column;
+}
+
+.formulario-evento label {
+    color: white;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.formulario-evento input,
+.formulario-evento textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 22px;
+    background-color: #050505;
+    border: 1px solid #333;
+    color: white;
+    font-family: Arial, sans-serif;
+    outline: none;
+}
+
+.formulario-evento input:focus,
+.formulario-evento textarea:focus {
+    border-color: #19F51B;
+}
+
+.formulario-evento textarea {
+    resize: vertical;
+}
+
+.formulario-evento button {
+    padding: 15px;
+    background-color: #19F51B;
+    border: none;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.formulario-evento button:hover {
+    background-color: #0879D1;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .formulario-evento {
+        padding: 22px;
+    }
+}
+
+/* ==========================================
+   GERENCIAMENTO DE EVENTOS
+========================================== */
+
+.acoes-evento {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.acoes-evento button {
+    flex: 1;
+    min-width: 130px;
+    padding: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.botao-editar-evento {
+    background-color: #0879D1;
+    color: white;
+}
+
+.botao-editar-evento:hover {
+    background-color: #19F51B;
+    color: black;
+}
+
+.botao-excluir-evento {
+    background-color: #8b1717;
+    color: white;
+}
+
+.botao-excluir-evento:hover {
+    background-color: #c62828;
+}
+
+.acoes-evento button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   PRÓXIMOS EVENTOS - PÁGINA INICIAL
+========================================== */
+
+.eventos-inicio {
+    padding: 90px 60px;
+    text-align: center;
+    background:
+        radial-gradient(circle at top, rgba(8, 121, 209, 0.15), transparent 50%),
+        #050505;
+}
+
+.eventos-inicio-titulo {
+    margin-bottom: 45px;
+}
+
+.eventos-inicio-titulo span {
+    color: #19F51B;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.eventos-inicio-titulo h2 {
+    color: white;
+    font-size: 36px;
+    margin-top: 15px;
+}
+
+.eventos-inicio-titulo p {
+    color: #aaa;
+    margin-top: 15px;
+}
+
+.lista-eventos-inicio {
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.cartao-evento-inicio {
+    padding: 28px;
+    text-align: left;
+    background: linear-gradient(145deg, #101820, #080c10);
+    border: 1px solid #0879D1;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.cartao-evento-inicio:hover {
+    transform: translateY(-5px);
+    border-color: #19F51B;
+    box-shadow: 0 8px 25px rgba(25, 245, 27, .12);
+}
+
+.cartao-evento-inicio h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.cartao-evento-inicio p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.cartao-evento-inicio .status-evento {
+    margin-bottom: 15px;
+}
+
+.eventos-inicio > .botao {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .eventos-inicio {
+        padding: 60px 20px;
+    }
+
+    .eventos-inicio-titulo h2 {
+        font-size: 28px;
+    }
+}
+
+/* =====================================
+   LOGIN - SA MISTERY
+===================================== */
+
+.body-login {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(8, 121, 209, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(25, 245, 27, 0.10), transparent 35%),
+        #050505;
+    font-family: Arial, sans-serif;
+}
+
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.login-voltar {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    color: #aaa;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.login-voltar:hover {
+    color: #19F51B;
+}
+
+.caixa-login {
+    width: 100%;
+    max-width: 420px;
+    padding: 45px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #101820, #080c10);
+    border: 1px solid rgba(25, 245, 27, 0.35);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(0, 0, 0, 0.5);
+}
+
+.login-logo {
+    margin-bottom: 18px;
+}
+
+.login-logo img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #19F51B;
+    box-shadow: 0 0 20px rgba(25, 245, 27, 0.2);
+}
+
+.login-etiqueta {
+    color: #19F51B;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.caixa-login h1 {
+    color: white;
+    font-size: 30px;
+    margin: 15px 0 8px;
+}
+
+.subtitulo-login {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.login-divisor {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #0879D1, #19F51B, transparent);
+    margin: 30px 0;
+}
+
+.caixa-login form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.caixa-login label {
+    color: #ccc;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.caixa-login input {
+    padding: 15px;
+    margin-bottom: 23px;
+    background: #050505;
+    border: 1px solid #29343d;
+    border-radius: 5px;
+    color: white;
+    outline: none;
+    transition: .3s;
+}
+
+.caixa-login input:focus {
+    border-color: #19F51B;
+    box-shadow: 0 0 10px rgba(25, 245, 27, 0.12);
+}
+
+.caixa-login button {
+    padding: 16px;
+    margin-top: 5px;
+    background: #19F51B;
+    border: none;
+    border-radius: 5px;
+    color: #050505;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.caixa-login button:hover {
+    background: #0879D1;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.caixa-login button span {
+    margin-left: 8px;
+    font-size: 17px;
+}
+
+.texto-cadastro {
+    color: #888;
+    font-size: 12px;
+    margin-top: 28px;
+}
+
+.texto-cadastro a {
+    color: #19F51B;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.texto-cadastro a:hover {
+    text-decoration: underline;
+}
+
+.login-rodape {
+    color: #555;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 35px;
+}
+
+@media (max-width: 500px) {
+    .caixa-login {
+        padding: 35px 25px;
+    }
+
+    .login-voltar {
+        left: 20px;
+        top: 20px;
+    }
+}
+
+/* NOTIFICAÇÕES PERSONALIZADAS */
+
+.notificacao-site {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 99999;
+    max-width: 350px;
+    padding: 18px 25px;
+    background: #101820;
+    color: white;
+    border: 1px solid #19F51B;
+    border-left: 5px solid #19F51B;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.5);
+
+    opacity: 0;
+    transform: translateX(120%);
+    transition: .35s ease;
+    pointer-events: none;
+}
+
+.notificacao-site.mostrar {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notificacao-site.erro {
+    border-color: #ff4040;
+    border-left-color: #ff4040;
+}
+
+.notificacao-site.aviso {
+    border-color: #0879D1;
+    border-left-color: #0879D1;
+}
+
+@media(max-width: 500px) {
+    .notificacao-site {
+        left: 15px;
+        right: 15px;
+        max-width: none;
+    }
+}

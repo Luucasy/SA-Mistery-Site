@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração | SA Mistery</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="identidade">
+            <img src="assets/logo.webp" alt="Logo SA Mistery">
+            <h2>SA丶ᴍɪꜱᴛᴇʀʏ</h2>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Início</a>
+            <a href="membros.html">Membros</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="pagina-login">
+
+        <div class="caixa-login caixa-admin">
+
+            <h1>SA丶ᴍɪꜱᴛᴇʀʏ</h1>
+
+            <p class="subtitulo-login">
+                PAINEL DE ADMINISTRAÇÃO
+            </p>
+
+            <h2>Bem-vindo à liderança!</h2>
+
+            <p>
+                Aqui você poderá administrar os integrantes
+                e os novos cadastros do clã.
+            </p>
+
+            <section class="secao-admin">
+
+                <div class="titulo-secao-admin">
+                    <span>GERENCIAMENTO</span>
+                    <h2>CADASTROS PENDENTES</h2>
+                </div>
+
+                <div id="listaPendentes">
+                    Carregando cadastros...
+                </div>
+
+            </section>
+
+            <section class="secao-admin">
+
+                <div class="titulo-secao-admin">
+                    <span>ELENCO OFICIAL</span>
+                    <h2>MEMBROS DO CLÃ</h2>
+                </div>
+
+                <div id="listaMembros">
+                    Carregando membros...
+                </div>
+
+            </section>
+
+            <a href="index.html" class="voltar-site">
+                Voltar ao site
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
